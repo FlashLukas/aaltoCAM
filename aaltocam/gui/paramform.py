@@ -7,7 +7,7 @@ whole point of the program: nothing is baked at creation time.
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QAbstractSpinBox,
@@ -443,7 +443,7 @@ class ParamForm(QScrollArea):
     def _emit(self, name, value):
         if self._loading or not self._node_id:
             return
-        self.param_changed.emit(self._node_id, name, value)
+        QTimer.singleShot(0, lambda nid=self._node_id, n=name, v=value: self.param_changed.emit(nid, n, v))
         self._update_enabled()
 
     def _emit_input(self, slot, combo):
